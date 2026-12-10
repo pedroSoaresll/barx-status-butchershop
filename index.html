@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+
+<title>Status do Açougue Barx</title>
+<link rel="canonical" href="https://status-butchershop.barx.com.br/">
+<style>
+:root { color-scheme: light dark; font-family: system-ui, sans-serif; }
+body { margin: 0; }
+main { max-width: 48rem; margin: 0 auto; padding: 1.5rem; line-height: 1.5; }
+h1 { font-size: 1.6rem; }
+h2 { font-size: 1.15rem; margin-top: 2rem; }
+h3 { font-size: 1rem; margin-bottom: .25rem; }
+.situacao { padding: .75rem 1rem; border: 2px solid currentColor; border-radius: .5rem; }
+.componentes { list-style: none; padding: 0; margin: 0; }
+.componentes li { display: flex; justify-content: space-between; gap: 1rem; padding: .5rem 0; border-bottom: 1px solid #8884; }
+.verificado { opacity: .75; }
+.estado { font-weight: 600; white-space: nowrap; }
+.incidente { border-top: 1px solid #8884; padding-top: .75rem; }
+footer { margin-top: 2.5rem; font-size: .85rem; opacity: .8; }
+</style>
+</head>
+<body>
+<main>
+<h1>Status do Açougue Barx</h1>
+<p class="situacao" id="situacao" data-indicador="unknown" role="status"><strong>Situação geral:</strong> <span class="texto">Não há dados atualizados sobre alguns sistemas.</span></p>
+<section aria-labelledby="grupo-acougue"><h2 id="grupo-acougue">Açougue</h2><ul class="componentes"><li data-verificado-em="" data-impacto-incidente=""><span>Loja online<br><small class="verificado">nenhuma verificação registrada</small></span><span class="estado">Sem dados atualizados</span></li></ul></section><section aria-labelledby="grupo-plataforma"><h2 id="grupo-plataforma">Plataforma</h2><ul class="componentes"><li data-verificado-em="" data-impacto-incidente=""><span>Site<br><small class="verificado">nenhuma verificação registrada</small></span><span class="estado">Sem dados atualizados</span></li><li data-verificado-em="" data-impacto-incidente=""><span>Pagamentos<br><small class="verificado">nenhuma verificação registrada</small></span><span class="estado">Sem dados atualizados</span></li></ul></section>
+<h2>Incidentes</h2><p>Nenhum incidente ativo.</p>
+<footer>
+<p>Última atualização desta página: 10/12/2026 18:22 (horário de Brasília).</p>
+<p>Cada sistema mostra a data da última verificação. Sem verificação recente, o estado aparece como sem dados atualizados.</p>
+<p>A disponibilidade histórica ainda não é medida. Ela será publicada quando houver medição.</p>
+</footer>
+</main>
+
+<script>
+(function () {
+  var limite = 259200000;
+  var agora = Date.now();
+  var mudou = 0;
+  document.querySelectorAll('li[data-verificado-em]').forEach(function (item) {
+    var texto = item.getAttribute('data-verificado-em');
+    if (!texto || item.getAttribute('data-impacto-incidente')) return;
+    if (agora - Date.parse(texto) > limite) {
+      item.querySelector('.estado').textContent = 'Sem dados atualizados';
+      mudou += 1;
+    }
+  });
+  var situacao = document.getElementById('situacao');
+  if (mudou > 0 && situacao.getAttribute('data-indicador') === 'none') {
+    situacao.querySelector('.texto').textContent = 'Não há dados atualizados sobre alguns sistemas.';
+    situacao.setAttribute('data-indicador', 'unknown');
+  }
+})();
+</script>
+
+</body>
+</html>

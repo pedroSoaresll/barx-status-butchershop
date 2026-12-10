@@ -1,0 +1,50 @@
+{
+  "schema": "barx-status/1",
+  "page": {
+    "name": "Status do Açougue Barx",
+    "language": "pt-BR",
+    "url": "https://status-butchershop.barx.com.br/",
+    "updated_at": "2026-12-10T21:22:43Z"
+  },
+  "status": {
+    "indicator": "unknown",
+    "description": "Não há dados atualizados sobre alguns sistemas."
+  },
+  "groups": [
+    {
+      "id": "acougue",
+      "name": "Açougue"
+    },
+    {
+      "id": "plataforma",
+      "name": "Plataforma"
+    }
+  ],
+  "components": [
+    {
+      "id": "loja-online",
+      "name": "Loja online",
+      "group": "acougue",
+      "status": "unknown",
+      "verified_at": null,
+      "fresh_until": null
+    },
+    {
+      "id": "site",
+      "name": "Site",
+      "group": "plataforma",
+      "status": "unknown",
+      "verified_at": null,
+      "fresh_until": null
+    },
+    {
+      "id": "pagamentos",
+      "name": "Pagamentos",
+      "group": "plataforma",
+      "status": "unknown",
+      "verified_at": null,
+      "fresh_until": null
+    }
+  ],
+  "incidents": []
+}
